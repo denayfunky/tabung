@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabungYuk — Target Pembelian</title>
+<style>
+:root{--ink:#172033;--muted:#778197;--line:#e8ecf2;--green:#1d9b72;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1050px;margin:auto;padding:26px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.brand{font-size:22px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--green)}.tag{font-size:12px;color:var(--muted)}
+h1{font-size:27px;margin:0 0 7px;letter-spacing:-.8px}.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #1b2a4410}
+.hero{display:flex;gap:18px;align-items:center}.product{width:112px;height:112px;border-radius:15px;background:linear-gradient(145deg,#e4f7ef,#f0f8ff);display:grid;place-items:center;font-size:48px;flex-shrink:0}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.price{font-size:29px;font-weight:850;margin:5px 0}.muted{color:var(--muted);font-size:13px}
+.progress-head{display:flex;justify-content:space-between;margin:20px 0 9px;font-size:13px;font-weight:700}.bar{height:11px;background:#edf1f5;border-radius:99px;overflow:hidden}.fill{height:100%;width:35%;background:linear-gradient(90deg,#24b985,#79d9ae);border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#f7f9fc;border-radius:12px;padding:12px}.stat b{display:block;font-size:17px;margin-top:5px}.stat small{font-size:11px;color:var(--muted)}
+h2{font-size:16px;margin:0 0 15px}.field{margin-bottom:12px}label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#4e596d}
+input{width:100%;padding:12px;border:1px solid #dfe5ed;border-radius:10px;font:inherit;font-size:14px;outline:none}input:focus{border-color:var(--green)}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--green);color:white;font-weight:750;cursor:pointer;width:100%;font-size:14px}button.secondary{background:#edf7f2;color:#167b5b}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.history{margin-top:16px}.entry{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.entry:last-child{border:0}.amount{font-weight:800;color:var(--green)}
+.notice{margin-top:14px;padding:12px;border-radius:11px;background:#effaf5;color:#247858;font-size:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px}.stats{gap:7px}.stat{padding:10px}.hero{gap:12px}.product{width:85px;height:85px;font-size:38px}.price{font-size:24px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">Tabung<span>Yuk.</span></div><div class="tag">Rencana kecil, jadi kenyataan ✨</div></header>
+<h1>Wujudkan barang impianmu</h1><p class="sub">Sedikit demi sedikit, tabungan harianmu semakin dekat dengan target.</p>
+<div class="grid">
+<section class="card">
+ <div class="hero"><div class="product" id="emoji">🎧</div><div><div class="eyebrow">Target pembelian</div><div style="font-size:20px;font-weight:800" id="itemName">Headphone Wireless</div><div class="price" id="targetText">Rp2.500.000</div><div class="muted" id="targetDate">Target: 30 hari lagi</div></div></div>
+ <div class="progress-head"><span>Progress tabungan</span><span id="percent">35%</span></div><div class="bar"><div class="fill" id="bar"></div></div>
+ <div class="stats">
+  <div class="stat"><small>Sudah terkumpul</small><b id="savedText">Rp875.000</b></div>
+  <div class="stat"><small>Sisa target</small><b id="remainingText">Rp1.625.000</b></div>
+  <div class="stat"><small>Setoran harian</small><b id="dailyText">Rp54.167</b></div>
+ </div>
+ <div class="notice" id="estimate">💡 Dengan menabung sesuai rencana, target dapat tercapai dalam sekitar 30 hari.</div>
+</section>
+<section class="card">
+ <h2>Atur target tabungan</h2>
+ <div class="field"><label>Nama barang</label><input id="nameInput" value="Headphone Wireless"></div>
+ <div class="row"><div class="field"><label>Harga barang (Rp)</label><input id="priceInput" type="number" value="2500000"></div><div class="field"><label>Target tanggal</label><input id="dateInput" type="date"></div></div>
+ <div class="field"><label>Tabungan awal (Rp)</label><input id="initialInput" type="number" value="875000"></div>
+ <button onclick="saveGoal()">Simpan target</button>
+ <div style="height:22px"></div><h2>Tambah tabungan hari ini</h2>
+ <div class="field"><label>Nominal setoran (Rp)</label><input id="depositInput" type="number" placeholder="Contoh: 50000"></div>
+ <button onclick="addDeposit()">+ Catat tabungan</button>
+ <div class="muted" style="margin-top:10px">Setoran tersimpan ke Google Sheets setelah aplikasi dihubungkan ke Apps Script.</div>
+</section>
+</div>
+<section class="card history"><h2>Riwayat tabungan</h2><div id="history">
+ <div class="entry"><span>Tabungan awal · Hari ini</span><span class="amount">+ Rp875.000</span></div>
+ <div class="entry"><span>Setoran harian · Kemarin</span><span class="amount">+ Rp50.000</span></div>
+ <div class="entry"><span>Setoran harian · 2 hari lalu</span><span class="amount">+ Rp75.000</span></div>
+ </div></section>
+</main>
+<script>
+const GAS_URL = ""; // Isi URL Web App Apps Script setelah deploy.
+let state={name:"Headphone Wireless",price:2500000,saved:875000,date:"",history:[
+ {date:"Hari ini",amount:875000,note:"Tabungan awal"},
+ {date:"Kemarin",amount:50000,note:"Setoran harian"},
+ {date:"2 hari lalu",amount:75000,note:"Setoran harian"}]};
+const rupiah=n=>"Rp"+Math.max(0,Number(n)||0).toLocaleString("id-ID");
+function render(){
+ const remaining=Math.max(0,state.price-state.saved),pct=state.price?Math.min(100,state.saved/state.price*100):0;
+ document.getElementById("itemName").textContent=state.name;
+ document.getElementById("targetText").textContent=rupiah(state.price);
+ document.getElementById("savedText").textContent=rupiah(state.saved);
+ document.getElementById("remainingText").textContent=rupiah(remaining);
+ document.getElementById("percent").textContent=Math.round(pct)+"%";
+ document.getElementById("bar").style.width=pct+"%";
+ let days=state.date?Math.max(1,Math.ceil((new Date(state.date+"T23:59:59")-new Date())/86400000)):30;
+ let daily=Math.ceil(remaining/days);
+ document.getElementById("dailyText").textContent=rupiah(daily);
+ document.getElementById("targetDate").textContent=state.date?"Target: "+new Date(state.date+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"Atur tanggal target";
+ document.getElementById("estimate").textContent=remaining===0?"🎉 Selamat! Target pembelian sudah tercapai.":"💡 Sisihkan sekitar "+rupiah(daily)+" per hari untuk mencapai target sesuai tanggal.";
+ document.getElementById("history").innerHTML=state.history.map(x=>`<div class="entry"><span>${x.note} · ${x.date}</span><span class="amount">+ ${rupiah(x.amount)}</span></div>`).join("");
+}
+async function api(action,data){if(!GAS_URL)return null;const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...data})});return r.json()}
+async function saveGoal(){
+ state.name=document.getElementById("nameInput").value||"Target baru";
+ state.price=Number(document.getElementById("priceInput").value)||0;
+ state.date=document.getElementById("dateInput").value;
+ state.saved=Number(document.getElementById("initialInput").value)||0;
+ try{await api("saveGoal",{goal:state});}catch(e){alert("Target diperbarui di preview. Periksa URL Apps Script untuk sinkronisasi.");}
+ render();
+}
+async function addDeposit(){
+ const amount=Number(document.getElementById("depositInput").value);
+ if(!amount||amount<1){alert("Masukkan nominal setoran yang valid.");return}
+ const today=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+ state.saved+=amount;state.history.unshift({date:today,amount,note:"Setoran harian"});
+ try{await api("addDeposit",{amount,date:new Date().toISOString()});}catch(e){alert("Setoran ditambahkan di preview. Periksa URL Apps Script untuk sinkronisasi.");}
+ document.getElementById("depositInput").value="";render();
+}
+render();
+</script></body></html>
