@@ -1,97 +1,572 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TabungYuk — Target Pembelian</title>
-<style>
-:root{--ink:#172033;--muted:#778197;--line:#e8ecf2;--green:#1d9b72;--bg:#f5f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
-.wrap{max-width:1050px;margin:auto;padding:26px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-.brand{font-size:22px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--green)}.tag{font-size:12px;color:var(--muted)}
-h1{font-size:27px;margin:0 0 7px;letter-spacing:-.8px}.sub{color:var(--muted);margin:0 0 22px}
-.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #1b2a4410}
-.hero{display:flex;gap:18px;align-items:center}.product{width:112px;height:112px;border-radius:15px;background:linear-gradient(145deg,#e4f7ef,#f0f8ff);display:grid;place-items:center;font-size:48px;flex-shrink:0}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.price{font-size:29px;font-weight:850;margin:5px 0}.muted{color:var(--muted);font-size:13px}
-.progress-head{display:flex;justify-content:space-between;margin:20px 0 9px;font-size:13px;font-weight:700}.bar{height:11px;background:#edf1f5;border-radius:99px;overflow:hidden}.fill{height:100%;width:35%;background:linear-gradient(90deg,#24b985,#79d9ae);border-radius:99px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#f7f9fc;border-radius:12px;padding:12px}.stat b{display:block;font-size:17px;margin-top:5px}.stat small{font-size:11px;color:var(--muted)}
-h2{font-size:16px;margin:0 0 15px}.field{margin-bottom:12px}label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#4e596d}
-input{width:100%;padding:12px;border:1px solid #dfe5ed;border-radius:10px;font:inherit;font-size:14px;outline:none}input:focus{border-color:var(--green)}
-button{border:0;border-radius:10px;padding:12px 16px;background:var(--green);color:white;font-weight:750;cursor:pointer;width:100%;font-size:14px}button.secondary{background:#edf7f2;color:#167b5b}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.history{margin-top:16px}.entry{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.entry:last-child{border:0}.amount{font-weight:800;color:var(--green)}
-.notice{margin-top:14px;padding:12px;border-radius:11px;background:#effaf5;color:#247858;font-size:12px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px}.stats{gap:7px}.stat{padding:10px}.hero{gap:12px}.product{width:85px;height:85px;font-size:38px}.price{font-size:24px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabungYuk - Target Pembelian</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #16365d;
+      --primary-light: #234d82;
+      --accent: #0ea5e9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    /* Header */
+    .navbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(22, 54, 93, 0.15);
+    }
+    .navbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .navbar h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; }
+    .navbar span { font-size: 0.8rem; opacity: 0.85; font-weight: 500; }
+
+    /* Container */
+    .container { max-width: 720px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    /* Hero Target Card */
+    .target-header { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+    .target-img-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      background: #e2e8f0;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border);
+    }
+    .target-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .target-img-placeholder { font-size: 2rem; color: var(--muted); }
+    
+    .target-info { flex: 1; }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+    .target-title { font-size: 1.35rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .target-date { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* Progress */
+    .progress-wrap { margin: 16px 0; }
+    .progress-stats { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+    .progress-bar-bg { height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-box { background: var(--bg); padding: 10px 12px; border-radius: 10px; }
+    .metric-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .metric-val { font-size: 0.95rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    /* Forms */
+    .form-section { display: none; }
+    .form-section.active { display: block; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    input[type="text"], input[type="number"], input[type="date"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+    input:focus { border-color: var(--primary); }
+
+    /* Upload Box */
+    .upload-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .upload-area:hover { border-color: var(--primary); background: #f1f5f9; }
+    .upload-area input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .upload-preview {
+      max-height: 140px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--primary-light); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* History List */
+    .history-title { font-size: 1rem; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+    .history-list { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-radius: 10px;
+    }
+    .h-note { font-weight: 700; font-size: 0.9rem; }
+    .h-date { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .h-amount { font-weight: 800; color: var(--success); font-size: 0.95rem; }
+
+    /* Loader & Toast */
+    .loader-overlay {
+      position: fixed; inset: 0; background: rgba(255,255,255,0.8);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 999; font-weight: 700; color: var(--primary);
+    }
+    .spinner {
+      width: 36px; height: 36px; border: 4px solid #cbd5e1; border-top-color: var(--primary);
+      border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: #fff; padding: 12px 20px; border-radius: 99px;
+      font-size: 0.85rem; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 1000;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 520px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+      .target-header { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
-<body><main class="wrap">
-<header class="top"><div class="brand">Tabung<span>Yuk.</span></div><div class="tag">Rencana kecil, jadi kenyataan ✨</div></header>
-<h1>Wujudkan barang impianmu</h1><p class="sub">Sedikit demi sedikit, tabungan harianmu semakin dekat dengan target.</p>
-<div class="grid">
-<section class="card">
- <div class="hero"><div class="product" id="emoji">🎧</div><div><div class="eyebrow">Target pembelian</div><div style="font-size:20px;font-weight:800" id="itemName">Headphone Wireless</div><div class="price" id="targetText">Rp2.500.000</div><div class="muted" id="targetDate">Target: 30 hari lagi</div></div></div>
- <div class="progress-head"><span>Progress tabungan</span><span id="percent">35%</span></div><div class="bar"><div class="fill" id="bar"></div></div>
- <div class="stats">
-  <div class="stat"><small>Sudah terkumpul</small><b id="savedText">Rp875.000</b></div>
-  <div class="stat"><small>Sisa target</small><b id="remainingText">Rp1.625.000</b></div>
-  <div class="stat"><small>Setoran harian</small><b id="dailyText">Rp54.167</b></div>
- </div>
- <div class="notice" id="estimate">💡 Dengan menabung sesuai rencana, target dapat tercapai dalam sekitar 30 hari.</div>
-</section>
-<section class="card">
- <h2>Atur target tabungan</h2>
- <div class="field"><label>Nama barang</label><input id="nameInput" value="Headphone Wireless"></div>
- <div class="row"><div class="field"><label>Harga barang (Rp)</label><input id="priceInput" type="number" value="2500000"></div><div class="field"><label>Target tanggal</label><input id="dateInput" type="date"></div></div>
- <div class="field"><label>Tabungan awal (Rp)</label><input id="initialInput" type="number" value="875000"></div>
- <button onclick="saveGoal()">Simpan target</button>
- <div style="height:22px"></div><h2>Tambah tabungan hari ini</h2>
- <div class="field"><label>Nominal setoran (Rp)</label><input id="depositInput" type="number" placeholder="Contoh: 50000"></div>
- <button onclick="addDeposit()">+ Catat tabungan</button>
- <div class="muted" style="margin-top:10px">Setoran tersimpan ke Google Sheets setelah aplikasi dihubungkan ke Apps Script.</div>
-</section>
-</div>
-<section class="card history"><h2>Riwayat tabungan</h2><div id="history">
- <div class="entry"><span>Tabungan awal · Hari ini</span><span class="amount">+ Rp875.000</span></div>
- <div class="entry"><span>Setoran harian · Kemarin</span><span class="amount">+ Rp50.000</span></div>
- <div class="entry"><span>Setoran harian · 2 hari lalu</span><span class="amount">+ Rp75.000</span></div>
- </div></section>
-</main>
-<script>
-const GAS_URL = "https://script.google.com/macros/s/AKfycbwTDZ05VB1-PBgFVcTwDbH5TJGAzumkg6KZdmbfr8WWzURmkwovuirFhZmmwAE5v2cz7Q/exec"; // Isi URL Web App Apps Script setelah deploy.
-let state={name:"Headphone Wireless",price:2500000,saved:875000,date:"",history:[
- {date:"Hari ini",amount:875000,note:"Tabungan awal"},
- {date:"Kemarin",amount:50000,note:"Setoran harian"},
- {date:"2 hari lalu",amount:75000,note:"Setoran harian"}]};
-const rupiah=n=>"Rp"+Math.max(0,Number(n)||0).toLocaleString("id-ID");
-function render(){
- const remaining=Math.max(0,state.price-state.saved),pct=state.price?Math.min(100,state.saved/state.price*100):0;
- document.getElementById("itemName").textContent=state.name;
- document.getElementById("targetText").textContent=rupiah(state.price);
- document.getElementById("savedText").textContent=rupiah(state.saved);
- document.getElementById("remainingText").textContent=rupiah(remaining);
- document.getElementById("percent").textContent=Math.round(pct)+"%";
- document.getElementById("bar").style.width=pct+"%";
- let days=state.date?Math.max(1,Math.ceil((new Date(state.date+"T23:59:59")-new Date())/86400000)):30;
- let daily=Math.ceil(remaining/days);
- document.getElementById("dailyText").textContent=rupiah(daily);
- document.getElementById("targetDate").textContent=state.date?"Target: "+new Date(state.date+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"Atur tanggal target";
- document.getElementById("estimate").textContent=remaining===0?"🎉 Selamat! Target pembelian sudah tercapai.":"💡 Sisihkan sekitar "+rupiah(daily)+" per hari untuk mencapai target sesuai tanggal.";
- document.getElementById("history").innerHTML=state.history.map(x=>`<div class="entry"><span>${x.note} · ${x.date}</span><span class="amount">+ ${rupiah(x.amount)}</span></div>`).join("");
-}
-async function api(action,data){if(!GAS_URL)return null;const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...data})});return r.json()}
-async function saveGoal(){
- state.name=document.getElementById("nameInput").value||"Target baru";
- state.price=Number(document.getElementById("priceInput").value)||0;
- state.date=document.getElementById("dateInput").value;
- state.saved=Number(document.getElementById("initialInput").value)||0;
- try{await api("saveGoal",{goal:state});}catch(e){alert("Target diperbarui di preview. Periksa URL Apps Script untuk sinkronisasi.");}
- render();
-}
-async function addDeposit(){
- const amount=Number(document.getElementById("depositInput").value);
- if(!amount||amount<1){alert("Masukkan nominal setoran yang valid.");return}
- const today=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
- state.saved+=amount;state.history.unshift({date:today,amount,note:"Setoran harian"});
- try{await api("addDeposit",{amount,date:new Date().toISOString()});}catch(e){alert("Setoran ditambahkan di preview. Periksa URL Apps Script untuk sinkronisasi.");}
- document.getElementById("depositInput").value="";render();
-}
-render();
-</script></body></html>
+<body>
+
+  <div id="loader" class="loader-overlay">
+    <div class="spinner"></div>
+    <div id="loaderText">Memuat data tabungan...</div>
+  </div>
+
+  <div id="toast" class="toast">Berhasil disimpan!</div>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <h1>TabungYuk</h1>
+      <span>Target Impian &bull; Live Sync</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Card Ringkasan Target -->
+    <section class="card">
+      <div class="target-header">
+        <div class="target-img-box" id="targetImgBox">
+          <span class="target-img-placeholder">&#127919;</span>
+        </div>
+        <div class="target-info">
+          <span class="badge" id="pctBadge">0% Tercapai</span>
+          <h2 class="target-title" id="dispName">Belum Ada Target</h2>
+          <p class="target-date" id="dispDate">Atur target pembelianmu di menu bawah</p>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-stats">
+          <span id="dispSaved">Terkumpul: Rp 0</span>
+          <span id="dispPrice">Target: Rp 0</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-label">Kekurangan</div>
+          <div class="metric-val" id="dispRemain">Rp 0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Sisa Waktu</div>
+          <div class="metric-val" id="dispDaysLeft">- Hari</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Saran Nabung/Hari</div>
+          <div class="metric-val" id="dispDaily">Rp 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card Form Aksi -->
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('deposit')">+ Setor Tabungan</button>
+        <button class="tab-btn" onclick="switchTab('goal')">&#9881; Atur Target & Foto</button>
+      </div>
+
+      <!-- Form Setor Tabungan -->
+      <form id="depositForm" class="form-section active" onsubmit="handleDeposit(event)">
+        <div class="form-group">
+          <label>Nominal Setoran (Rp)</label>
+          <input type="number" id="depAmount" placeholder="Contoh: 50000" required min="1">
+        </div>
+        <div class="form-group">
+          <label>Catatan (Opsional)</label>
+          <input type="text" id="depNote" placeholder="Contoh: Sisa uang makan / Bonus narik">
+        </div>
+        <div class="form-group">
+          <label>Tanggal Setor</label>
+          <input type="date" id="depDate">
+        </div>
+        <button type="submit" class="btn-submit">Simpan Setoran</button>
+      </form>
+
+      <!-- Form Atur Target + Upload Foto -->
+      <form id="goalForm" class="form-section" onsubmit="handleSaveGoal(event)">
+        <div class="form-group">
+          <label>Nama Barang / Target Impian</label>
+          <input type="text" id="goalName" placeholder="Contoh: MacBook Air / Motor Listrik" required>
+        </div>
+        <div class="form-group">
+          <label>Harga Target (Rp)</label>
+          <input type="number" id="goalPrice" placeholder="Contoh: 15000000" required min="1">
+        </div>
+        <div class="form-group">
+          <label>Tabungan Awal Sebelumnya (Rp)</label>
+          <input type="number" id="goalSaved" placeholder="0" min="0">
+        </div>
+        <div class="form-group">
+          <label>Target Tanggal Tercapai</label>
+          <input type="date" id="goalDate" required>
+        </div>
+        <div class="form-group">
+          <label>Upload Foto Barang Impian (Otomatis tersimpan di folder Drive)</label>
+          <div class="upload-area">
+            <input type="file" id="goalImage" accept="image/*" onchange="previewImage(event)">
+            <div id="uploadPrompt" style="font-size:0.85rem; color:var(--muted); font-weight:600;">
+              Klik atau seret gambar ke sini (JPG/PNG)
+            </div>
+            <img id="imgPreview" class="upload-preview" alt="Preview">
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Simpan Target & Upload Gambar</button>
+      </form>
+    </section>
+
+    <!-- Card Riwayat Setoran -->
+    <section class="card">
+      <h3 class="history-title">Riwayat Setoran Terakhir</h3>
+      <div class="history-list" id="historyList">
+        <p style="font-size:0.85rem; color:var(--muted);">Belum ada riwayat setoran.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Jika di-host terpisah (misal GitHub Pages), isi URL Web App Apps Script di bawah ini.
+    // Jika dijalankan langsung dari URL Web App Apps Script, biarkan string kosong "".
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwTDZ05VB1-PBgFVcTwDbH5TJGAzumkg6KZdmbfr8WWzURmkwovuirFhZmmwAE5v2cz7Q/exec"; 
+
+    let currentState = { goal: null, deposits: [] };
+    let compressedBase64 = null;
+    let compressedMime = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("depDate").valueAsDate = new Date();
+      fetchAppData();
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        b.classList.toggle("active", (tab === "deposit" && i === 0) || (tab === "goal" && i === 1));
+      });
+      document.getElementById("depositForm").classList.toggle("active", tab === "deposit");
+      document.getElementById("goalForm").classList.toggle("active", tab === "goal");
+    }
+
+    function showLoader(show, text = "Memproses...") {
+      document.getElementById("loaderText").textContent = text;
+      document.getElementById("loader").style.display = show ? "flex" : "none";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    // Adapter komunikasi: Otomatis deteksi apakah berjalan di dalam GAS atau External Hosting
+    function callBackend(payload) {
+      return new Promise((resolve, reject) => {
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(res => res.success ? resolve(res.data) : reject(new Error(res.message)))
+            .withFailureHandler(err => reject(err))
+            .runClientAction(payload);
+        } else if (GAS_URL) {
+          fetch(GAS_URL, {
+            method: "POST",
+            body: JSON.stringify(payload)
+          })
+            .then(r => r.json())
+            .then(res => res.success ? resolve(res.data) : reject(new Error(res.message)))
+            .catch(err => reject(err));
+        } else {
+          reject(new Error("GAS_URL belum diisi untuk hosting eksternal."));
+        }
+      });
+    }
+
+    async function fetchAppData() {
+      showLoader(true, "Memuat data tabungan...");
+      try {
+        const data = await callBackend({ action: "getData" });
+        currentState = data;
+        renderUI();
+      } catch (err) {
+        alert("Gagal memuat data: " + err.message);
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    // Kompresi gambar otomatis di browser sebelum dikirim ke Apps Script
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const MAX_WIDTH = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width;
+            width = MAX_WIDTH;
+          }
+          canvas.width = width;
+          canvas.height = height;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          compressedMime = "image/jpeg";
+          compressedBase64 = dataUrl.split(",")[1];
+
+          const preview = document.getElementById("imgPreview");
+          preview.src = dataUrl;
+          preview.style.display = "block";
+          document.getElementById("uploadPrompt").textContent = "Gambar siap diunggah (" + file.name + ")";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleSaveGoal(e) {
+      e.preventDefault();
+      showLoader(true, "Menyimpan target & mengunggah gambar ke Drive...");
+      try {
+        const payload = {
+          action: "saveGoal",
+          goal: {
+            name: document.getElementById("goalName").value,
+            price: document.getElementById("goalPrice").value,
+            saved: document.getElementById("goalSaved").value,
+            date: document.getElementById("goalDate").value,
+            existingImageUrl: currentState.goal ? currentState.goal.imageUrl : "",
+            imageBase64: compressedBase64,
+            imageMimeType: compressedMime
+          }
+        };
+        const data = await callBackend(payload);
+        currentState = data;
+        compressedBase64 = null;
+        renderUI();
+        switchTab("deposit");
+        showToast("Target & gambar berhasil disimpan!");
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    async function handleDeposit(e) {
+      e.preventDefault();
+      showLoader(true, "Mencatat setoran...");
+      try {
+        const payload = {
+          action: "addDeposit",
+          amount: document.getElementById("depAmount").value,
+          note: document.getElementById("depNote").value,
+          date: document.getElementById("depDate").value
+        };
+        const data = await callBackend(payload);
+        currentState = data;
+        document.getElementById("depAmount").value = "";
+        document.getElementById("depNote").value = "";
+        renderUI();
+        showToast("Setoran berhasil dicatat!");
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    function formatRp(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function renderUI() {
+      const g = currentState.goal;
+      if (g) {
+        document.getElementById("dispName").textContent = g.name || "Target Tanpa Nama";
+        document.getElementById("dispSaved").textContent = "Terkumpul: " + formatRp(g.saved);
+        document.getElementById("dispPrice").textContent = "Target: " + formatRp(g.price);
+
+        const pct = g.price > 0 ? Math.min(100, Math.round((g.saved / g.price) * 100)) : 0;
+        document.getElementById("pctBadge").textContent = pct + "% Tercapai";
+        document.getElementById("progressBar").style.width = pct + "%";
+
+        const remain = Math.max(0, g.price - g.saved);
+        document.getElementById("dispRemain").textContent = formatRp(remain);
+
+        // Hitung sisa hari & saran nabung harian
+        if (g.date) {
+          document.getElementById("dispDate").textContent = "Target tercapai: " + g.date;
+          const today = new Date();
+          today.setHours(0,0,0,0);
+          const targetD = new Date(g.date);
+          const diffDays = Math.ceil((targetD - today) / (1000 * 60 * 60 * 24));
+          
+          if (diffDays > 0) {
+            document.getElementById("dispDaysLeft").textContent = diffDays + " Hari";
+            document.getElementById("dispDaily").textContent = formatRp(Math.ceil(remain / diffDays));
+          } else {
+            document.getElementById("dispDaysLeft").textContent = "Hari H / Lewat";
+            document.getElementById("dispDaily").textContent = formatRp(remain);
+          }
+        }
+
+        // Render Foto dari Google Drive
+        const imgBox = document.getElementById("targetImgBox");
+        if (g.imageUrl) {
+          imgBox.innerHTML = `<img src="${g.imageUrl}" alt="Foto Target" referrerpolicy="no-referrer">`;
+        }
+
+        // Isi form edit target
+        document.getElementById("goalName").value = g.name || "";
+        document.getElementById("goalPrice").value = g.price || "";
+        document.getElementById("goalSaved").value = g.initialSaved || 0;
+        document.getElementById("goalDate").value = g.date || "";
+      }
+
+      // Render Riwayat Setoran
+      const listEl = document.getElementById("historyList");
+      if (!currentState.deposits || currentState.deposits.length === 0) {
+        listEl.innerHTML = `<p style="font-size:0.85rem; color:var(--muted);">Belum ada riwayat setoran.</p>`;
+      } else {
+        listEl.innerHTML = currentState.deposits.map(d => {
+          const tgl = d.date ? new Date(d.date).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "-";
+          return `
+            <div class="history-item">
+              <div>
+                <div class="h-note">${d.note || "Setoran"}</div>
+                <div class="h-date">${tgl}</div>
+              </div>
+              <div class="h-amount">+${formatRp(d.amount)}</div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+  </script>
+</body>
+</html>
